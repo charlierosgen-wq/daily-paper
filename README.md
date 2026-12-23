@@ -10,23 +10,24 @@ Inspired by [Dayfold](https://github.com/JonathanLemes/dayfold).
 1. Make a new **private** repository on github.com (e.g. `daily-paper`).
 2. Upload everything in this folder to it, including the hidden `.github` folder. (On a Mac: unzip, then drag the folder contents onto the repo's "uploading an existing file" page. If `.github` doesn't show in Finder, press Cmd+Shift+. to show hidden files.)
 
-### 2. Make a Gmail app password
-Send to Kindle needs an email account to send from. A Gmail **app password** is a separate 16-character password just for this, so your real password is never stored anywhere.
-1. Your Google account needs 2-Step Verification turned on.
-2. Go to myaccount.google.com/apppasswords, create one named "kindle paper", and copy it.
+### 2. Make an iCloud app-specific password
+Send to Kindle needs an email account to send from. An **app-specific password** is a separate password just for this, so your real Apple password is never stored anywhere.
+1. Make sure iCloud Mail is on (Settings → your name → iCloud → iCloud Mail) and note your @icloud.com address.
+2. Go to account.apple.com → **Sign-In and Security** → **App-Specific Passwords**, create one named "kindle paper", and copy it.
 
-### 3. Let that Gmail address send to your Kindle
+### 3. Let that address send to your Kindle
 1. amazon.com → **Manage Your Content and Devices** → **Preferences** → **Personal Document Settings**.
 2. Note your Kindle's **Send-to-Kindle email** (something@kindle.com).
-3. Under **Approved Personal Document E-mail List**, add your Gmail address.
+3. Under **Approved Personal Document E-mail List**, add your @icloud.com address.
 
-### 4. Add three secrets to the repo
+### 4. Add secrets to the repo
 Repo → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**:
 
 | Name | Value |
 |---|---|
-| `GMAIL_USER` | your Gmail address |
-| `GMAIL_APP_PASSWORD` | the app password from step 2 |
+| `SMTP_USER` | your Apple ID email (what you sign in to iCloud with) |
+| `SMTP_PASSWORD` | the app-specific password from step 2 |
+| `SMTP_FROM` | your @icloud.com address (only needed if it's different from SMTP_USER) |
 | `KINDLE_EMAIL` | your @kindle.com address |
 
 ### 5. Print the first edition

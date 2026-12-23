@@ -414,19 +414,25 @@ def build(cfg, offline_dir=None, out_dir=None):
 
 
 def send_to_kindle(path, title):
-    user = os.environ["GMAIL_USER"]
-    pw = os.environ["GMAIL_APP_PASSWORD"]
-    to = os.environ["KINDLE_EMAIL"]
+    """Emails the EPUB to your Kindle. Defaults to iCloud Mail; set SMTP_HOST/SMTP_PORT for another provider."""
+    env = os.environ
+    user = env.get("SMTP_USER") or env["GMAIL_USER"]
+    pw = env.get("SMTP_PASSWORD") or env["GMAIL_APP_PASSWORD"]
+    sender = env.get("SMTP_FROM") or user
+    to = env["KINDLE_EMAIL"]
+    host = env.get("SMTP_HOST") or ("smtp.gmail.com" if user.endswith("@gmail.com") else "smtp.mail.me.com")
+    port = int(env.get("SMTP_PORT") or 587)
     msg = EmailMessage()
-    msg["From"], msg["To"], msg["Subject"] = user, to, title
+    msg["From"], msg["To"], msg["Subject"] = sender, to, title
     msg.set_content("Today's paper is attached.")
     with open(path, "rb") as f:
         msg.add_attachment(f.read(), maintype="application", subtype="epub+zip",
                            filename=os.path.basename(path))
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context()) as s:
+    with smtplib.SMTP(host, port, timeout=60) as s:
+        s.starttls(context=ssl.create_default_context())
         s.login(user, pw)
         s.send_message(msg)
-    print(f"Sent to {to}")
+    print(f"Sent to {to} via {host}")
 
 
 if __name__ == "__main__":
