@@ -1,0 +1,58 @@
+# The paper's name shows on the cover, the masthead, and as the book title on your Kindle.
+name: The Morning Fold
+tagline: "San Francisco · Printed for one reader"
+timezone: America/Los_Angeles
+
+# Only stories published in the last N hours are used.
+lookback_hours: 30
+
+# fulltext: true  -> download the article page and include the whole story
+# fulltext: false -> use the feed's summary plus a link (use this for paywalled sites)
+sections:
+  - title: Front Page
+    max_stories: 8
+    feeds:
+      - {name: NPR, url: "https://feeds.npr.org/1001/rss.xml", fulltext: true}
+      - {name: BBC News, url: "https://feeds.bbci.co.uk/news/world/rss.xml", fulltext: true}
+      - {name: The Guardian, url: "https://www.theguardian.com/us-news/rss", fulltext: true}
+      - {name: The New York Times, url: "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml", fulltext: false}
+
+  - title: San Francisco & the Bay
+    max_stories: 8
+    feeds:
+      - {name: Mission Local, url: "https://missionlocal.org/feed/", fulltext: true}
+      - {name: The San Francisco Standard, url: "https://sfstandard.com/feed/", fulltext: true}
+      - {name: KQED, url: "https://www.kqed.org/news/feed", fulltext: true}
+      - {name: CalMatters, url: "https://calmatters.org/feed/", fulltext: true}
+
+  - title: Law, Courts & Immigration
+    max_stories: 8
+    feeds:
+      - {name: SCOTUSblog, url: "https://www.scotusblog.com/feed/", fulltext: true}
+      - {name: Courthouse News, url: "https://www.courthousenews.com/feed/", fulltext: true}
+      - {name: Documented, url: "https://documentedny.com/feed/", fulltext: true}
+      - {name: The Marshall Project, url: "https://www.themarshallproject.org/rss/recent", fulltext: true}
+      - {name: Above the Law, url: "https://abovethelaw.com/feed/", fulltext: false}
+
+# Back pages
+cartoon:
+  enabled: true
+  name: xkcd
+  url: "https://xkcd.com/rss.xml"
+
+puzzles:
+  sudoku: true
+  word_search: true   # built from words in today's headlines
+
+# The "Today" page, right after the cover
+today:
+  weather:
+    - {name: San Francisco, lat: 37.7749, lon: -122.4194}
+    - {name: San Jose, lat: 37.3382, lon: -121.8863}
+  word_of_the_day: true
+  on_this_day: true
+  fun_fact: true
+  chinese_word:
+    enabled: true
+    app_url: "https://raw.githubusercontent.com/charlierosgen-wq/legal-chinese/main/index.html"
+  stretches: 3

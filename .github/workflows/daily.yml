@@ -1,0 +1,40 @@
+name: Daily paper
+
+on:
+  schedule:
+    # 13:40 UTC = 5:40 am Pacific in winter (6:40 am in summer). GitHub can run a few minutes late.
+    - cron: "40 13 * * *"
+  workflow_dispatch: {}   # adds a "Run workflow" button for a paper on demand
+
+jobs:
+  print:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Fetch a nameplate font
+        run: |
+          mkdir -p fonts
+          [ -f fonts/Masthead.ttf ] || curl -fsSL -o fonts/Masthead.ttf \
+            https://github.com/google/fonts/raw/main/ofl/unifrakturmaguntia/UnifrakturMaguntia-Book.ttf || true
+
+      - name: Print and send
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          KINDLE_EMAIL: ${{ secrets.KINDLE_EMAIL }}
+        run: python paper.py --send
+
+      - name: Keep a copy
+        uses: actions/upload-artifact@v4
+        with:
+          name: edition
+          path: editions/*.epub
+          retention-days: 14
